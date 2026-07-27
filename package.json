@@ -1,0 +1,13 @@
+{
+  "name": "opencode-config",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personal OpenCode environment configuration, custom agents, prompts, and skills",
+  "type": "module",
+  "scripts": {
+    "update-skills": "npx skills update"
+  },
+  "dependencies": {
+    "@opencode-ai/plugin": "1.14.39"
+  }
+}

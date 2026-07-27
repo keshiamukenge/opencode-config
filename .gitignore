@@ -1,0 +1,15 @@
+# Dépendances et binaires
+node_modules/
+bin/
+
+# Fichiers système Mac
+.DS_Store
+
+# Logs et Caches
+*.log
+.cache/
+
+# Éventuels fichiers de secrets
+.env
+.env.local
+*.pem

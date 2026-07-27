@@ -1,0 +1,72 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  "provider": {
+    "openrouter": {
+      "models": {}
+    }
+  },
+
+  "agent": {
+    "a11y-reviewer": {
+      "description": "Web Accessibility Expert (WCAG 2.1/2.2, WAI-ARIA, keyboard navigation, and screen readers)",
+      "prompt": "{file:./prompts/a11y-reviewer.md}",
+      "permission": {
+        "edit": "ask",
+        "skill": {
+          "*": "deny",
+          "accessibility": "allow"
+        }
+      },
+      "color": "#66BB6A"
+    },
+    "code-reviewer": {
+      "description": "Senior Tech Lead & Code Reviewer focused on guidelines compliance, performance, type safety, and security.",
+      "prompt": "{file:./prompts/code-reviewer.md}",
+      "permission": {
+        "edit": "ask",
+        "skill": {
+          "*": "deny",
+          "code-review": "allow",
+          "codebase-design": "allow"
+        }
+      },
+      "color": "#D99B7F"
+    }
+  },
+
+  "mcp": {
+    "fetch": {
+      "type": "local",
+      "command": ["/opt/homebrew/bin/uvx", "mcp-server-fetch"],
+      "enabled": true
+    },
+    "filesystem": {
+      "type": "local",
+      "command": [
+        "npx",
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/Users/keshiamukenge/Documents",
+        "/projets"
+      ],
+      "enabled": true
+    },
+    "git": {
+      "type": "local",
+      "command": ["/opt/homebrew/bin/uvx", "mcp-server-git"],
+      "enabled": true
+    },
+    "context7": {
+      "type": "local",
+      "command": [
+        "npx",
+        "-y",
+        "@upstash/context7-mcp",
+        "--api-key",
+        "ctx7sk-d85403a8-b46c-4142-a097-3c2c10324ede"
+      ],
+      "enabled": true
+    }
+  }
+}
